@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Personal Trainer</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <header class="nav">
+    <h2 class="logo">Trainer</h2>
+    <nav>
+      <a href="#">Inicio</a>
+      <a href="#planes">Catálogo</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <section class="hero fade-in reveal">
+    <div class="hero-text slide-up">
+      <h1>Transformá tu cuerpo</h1>
+      <p>Planes personalizados para lograr tu mejor versión</p>
+
+      <div class="hero-buttons">
+        <a href="https://tutienda.mitiendanube.com" target="_blank" class="btn primary">
+          Ver planes
+        </a>
+
+        <a href="#contacto" class="btn secondary">
+          Contacto
+        </a>
+      </div>
+    </div>
+  </section>
+<section class="trainer reveal">
+
+  <div class="trainer-container">
+
+    <div class="trainer-img">
+      <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1" alt="Trainer">
+    </div>
+
+    <div class="trainer-text">
+      <h2>Entrenador Personal</h2>
+      <p>
+        Más de 5 años ayudando a personas a transformar su físico y mejorar su salud.
+        Planes personalizados, seguimiento constante y resultados reales.
+      </p>
+
+      <a href="#planes" class="btn primary">Ver planes</a>
+    </div>
+
+  </div>
+
+</section>
+  <section class="about fade-in reveal">
+    <div class="about-text">
+      <h2>Sobre mí</h2>
+      <p>
+        Entrenador especializado en transformación física.
+        Resultados reales, planes reales.
+      </p>
+    </div>
+  </section>
+
+  <!-- PLANES -->
+ <section class="plans reveal" id="planes">
+  <h2>Elegí tu plan</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Básico</h3>
+      <p class="price">$10.000</p>
+      <ul>
+        <li>Rutina semanal</li>
+        <li>Guía básica</li>
+      </ul>
+      <a href="https://demostoreimpulso.mitiendanube.com/productos/rutina-full-body-principiantes/" target="_blank" class="btn primary">
+        Comprar ahora
+      </a>
+    </div>
+
+    <div class="card popular">
+      <span class="badge">Más elegido</span>
+      <h3>Intermedio</h3>
+      <p class="price">$25.000</p>
+      <ul>
+        <li>Rutina personalizada</li>
+        <li>Seguimiento semanal</li>
+      </ul>
+      <a href="https://demostoreimpulso.mitiendanube.com/productos/rutina-semanal-avanzado/" target="_blank" class="btn primary">
+        Comprar ahora
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Premium</h3>
+      <p class="price">$50.000</p>
+      <ul>
+        <li>Entrenamiento + dieta</li>
+        <li>Soporte directo</li>
+      </ul>
+      <a href="https://tutienda.mitiendanube.com/producto/plan-premium" target="_blank" class="btn primary">
+        Comprar ahora
+      </a>
+    </div>
+
+  </div>
+</section>
+<section class="faq reveal">
+  <h2>Preguntas frecuentes</h2>
+
+  <div class="faq-item">
+    <button class="faq-question">¿Los planes son personalizados?</button>
+    <div class="faq-answer">
+      <p>Sí, todos los planes se adaptan a tu nivel y objetivos.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">¿Cuánto duran los planes?</button>
+    <div class="faq-answer">
+      <p>Generalmente duran 4 semanas, con posibilidad de renovación.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">¿Incluye seguimiento?</button>
+    <div class="faq-answer">
+      <p>Sí, según el plan elegido tendrás seguimiento semanal o diario.</p>
+    </div>
+  </div>
+
+</section>
+  <!-- CONTACTO -->
+  <section class="contact fade-in reveal" id="contacto">
+    <h2>Contacto</h2>
+
+    <div class="contact-buttons">
+      <a href="#" class="whatsapp">WhatsApp</a>
+      <a href="#" class="instagram">Instagram</a>
+    </div>
+  </section>
+<script>
+  function revealOnScroll() {
+    const elements = document.querySelectorAll(".reveal");
+
+    elements.forEach((el) => {
+      const windowHeight = window.innerHeight;
+      const elementTop = el.getBoundingClientRect().top;
+
+      if (elementTop < windowHeight - 100) {
+        el.classList.add("active");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", revealOnScroll);
+</script>
+<script>
+  const questions = document.querySelectorAll(".faq-question");
+
+  questions.forEach(q => {
+    q.addEventListener("click", () => {
+      const answer = q.nextElementSibling;
+
+      answer.style.maxHeight = answer.style.maxHeight
+        ? null
+        : answer.scrollHeight + "px";
+    });
+  });
+</script>
+</body>
+</html>

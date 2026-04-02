@@ -1,0 +1,299 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+   background: linear-gradient(180deg, #0f0f0f, #1a1a1a);
+  color: white;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 60px;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(10px);
+}
+
+.nav a {
+  margin-left: 25px;
+  text-decoration: none;
+  color: white;
+  position: relative;
+}
+
+.nav a::after {
+  content: "";
+  width: 0;
+  height: 2px;
+  background: #ff3c00;
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  transition: 0.3s;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+.hero {
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  padding: 0 80px;
+  background: url('https://images.unsplash.com/photo-1554284126-aa88f22d8b74') center/cover;
+}
+
+.hero h1 {
+  font-size: 55px;
+}
+
+.hero-buttons {
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-block;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.primary {
+  background: linear-gradient(135deg, #ff3c00, #ff7a00);
+  box-shadow: 0 5px 20px rgba(255,60,0,0.3);
+}
+.primary:hover {
+  transform: scale(1.05);
+}
+
+.secondary {
+  border: 1px solid white;
+  color: white;
+}
+
+.secondary:hover {
+  background: white;
+  color: black;
+}
+
+.about {
+  padding: 80px;
+}
+
+.plans {
+  padding: 80px;
+}
+
+.cards {
+  display: flex;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.card {
+  
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+
+  padding: 30px;
+  border-radius: 12px;
+  width: 260px;
+  transition: 0.3s;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.badge {
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  background: #ff3c00;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 5px;
+}
+
+.contact {
+  padding: 80px;
+}
+
+.contact-buttons a {
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin-right: 10px;
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+}
+
+.whatsapp {
+  background: #25D366;
+}
+
+.instagram {
+  background: #E1306C;
+}
+
+.contact-buttons a:hover {
+  transform: scale(1.1);
+}
+
+.fade-in {
+  animation: fadeIn 1s ease-in;
+}
+
+.slide-up {
+  animation: slideUp 1s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .nav {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero {
+    padding: 40px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+  }
+
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .about, .plans, .contact {
+    padding: 40px 20px;
+  }
+
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.trainer {
+  padding: 80px;
+}
+
+.trainer-container {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.trainer-img img {
+  width: 350px;
+  border-radius: 15px;
+}
+
+.trainer-text {
+  max-width: 500px;
+}
+.price {
+  font-size: 24px;
+  margin: 10px 0;
+  color: #ff3c00;
+}
+
+.card ul {
+  text-align: left;
+  margin-top: 10px;
+}
+
+.card ul li {
+  margin-bottom: 8px;
+}
+@media (max-width: 768px) {
+
+  .trainer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .trainer-img img {
+    width: 100%;
+  }
+
+}
+.faq {
+  padding: 80px;
+  max-width: 800px;
+  margin: auto;
+}
+
+.faq-item {
+  margin-bottom: 15px;
+}
+
+.faq-question {
+  width: 100%;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  padding: 15px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.faq-question:hover {
+  background: #ff3c00;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: 0.4s ease;
+  padding: 0 10px;
+}
+
+.faq-answer p {
+  margin: 10px 0;
+}
+h1, h2 {
+  letter-spacing: 1px;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
